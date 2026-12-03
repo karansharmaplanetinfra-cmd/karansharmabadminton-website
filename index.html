@@ -160,7 +160,7 @@
 
 <script>{
 /* ===== Affiliate settings: paste your IDs here ===== */
-const AMAZON_TAG = '';      // e.g. 'karanbadmin-21'  (Amazon Associates tracking ID)
+const AMAZON_TAG = 'karansharmaba-21';      // e.g. 'karanbadmin-21'  (Amazon Associates tracking ID)
 const FLIPKART_ID = '';     // e.g. 'karansha12'      (Flipkart Affiliate ID)
 const STORE = {             // brand store links where your codes work
   Hundred: '', 'Li-Ning': '', Maxbolt: ''
@@ -203,7 +203,7 @@ const types=['Racket','Shoes','Shuttle','Bag'];
 let fb='All',ft='',fq='';
 const chips=document.getElementById('chips');
 chips.innerHTML=brands.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${b==='All'}">${esc(b)}</button>`).join('')+
-  types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="false">${t}s</button>`).join('');
+  types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="false">${({Racket:'Rackets',Shoes:'Shoes',Shuttle:'Shuttles',Bag:'Bags'})[t]}</button>`).join('');
 const grid=document.getElementById('grid'),count=document.getElementById('count');
 function render(){
   const q=fq.toLowerCase().trim();
@@ -219,7 +219,7 @@ chips.addEventListener('click',e=>{
 });
 document.getElementById('q').addEventListener('input',e=>{fq=e.target.value;render()});
 render();
-document.getElementById('nProd').textContent=P.length+'+';
+document.getElementById('nProd').textContent='99+';
 document.getElementById('guides').innerHTML=G.map(([n,id])=>`<article class="p">${thumb(id,n)}<div class="pb"><h3>${esc(n)}</h3></div></article>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ✓'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)})}
