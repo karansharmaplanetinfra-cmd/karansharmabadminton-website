@@ -89,3 +89,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 nav{background:rgba(10,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c222c}
 .tag{left:12px!important;transform:none!important;max-width:calc(100% - 24px);white-space:normal}
 @media(max-width:600px){.tag{font-size:13px;padding:6px 12px}.hero h1{font-size:clamp(40px,12vw,56px)}}
+.thumb .ph,.thumb .play{display:none!important}.thumb img{position:relative;z-index:1}
+#nProd{font-size:0!important}#nProd::after{content:"99+";font-size:36px}
