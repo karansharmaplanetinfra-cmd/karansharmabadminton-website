@@ -10,7 +10,7 @@
 <meta property="og:description" content="Honest badminton racket reviews. Shop every racket I've tested and save with my Hundred, Li-Ning and Maxbolt codes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karansharmabadminton.in/">
-<meta property="og:image" content="https://yt3.googleusercontent.com/XjlcElaX4BhGo-ukSpiiwlYbyPH9lLUDWUS4go2SonChpHyug6Muk0yBRrWUkW_NmzTVuiB7wg=s800-c-k-c0x00ffffff-no-rj">
+<meta property="og:image" content="https://karansharmabadminton.in/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@KaranBadminton">
 <script type="application/ld+json">
@@ -25,7 +25,7 @@
       "jobTitle": "Badminton content creator and racket reviewer",
       "description": "Badminton player and YouTube creator from Jodhpur, India, reviewing and comparing badminton rackets, shoes and shuttlecocks.",
       "url": "https://karansharmabadminton.in/",
-      "image": "https://yt3.googleusercontent.com/XjlcElaX4BhGo-ukSpiiwlYbyPH9lLUDWUS4go2SonChpHyug6Muk0yBRrWUkW_NmzTVuiB7wg=s800-c-k-c0x00ffffff-no-rj",
+      "image": "https://karansharmabadminton.in/images/karan-court.webp",
       "homeLocation": {"@type": "Place", "name": "Jodhpur, Rajasthan, India"},
       "knowsAbout": ["Badminton", "Badminton rackets", "Badminton racket reviews", "Badminton shoes", "Shuttlecocks"],
       "sameAs": [
@@ -70,7 +70,8 @@ nav .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;backgro
 nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
 nav .links a{text-decoration:none;padding:10px 0;opacity:.88;font-weight:500}
 nav .links a:hover{opacity:1;color:var(--acc)}
-.hero{background:var(--court);color:#fff;position:relative;overflow:hidden}
+.hero{background:var(--court);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap>div:first-child{padding-bottom:clamp(32px,5vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(46px,7.2vw,92px)}
 .hero h1 span{display:block;color:var(--acc)}
@@ -82,11 +83,12 @@ nav .links a:hover{opacity:1;color:var(--acc)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;white-space:nowrap}
 .btn.p{background:var(--acc);color:#0f1d1c;border-color:var(--acc)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.fig{position:relative;min-height:420px}
+.fig{position:relative;min-height:460px;align-self:end}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cut{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
 .portrait{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(58%,260px);aspect-ratio:1;border-radius:50%;border:6px solid var(--acc);box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;background:var(--court2)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:#fff;color:#0f1d1c;border-radius:999px;padding:8px 18px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tag{z-index:2;position:absolute;left:4%;bottom:12%;transform:translateX(-50%);background:#fff;color:#0f1d1c;border-radius:999px;padding:8px 18px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
 .code{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
 .code h3{font-size:28px}
@@ -120,8 +122,8 @@ button{font:inherit}
 .buy .f{background:var(--fk);color:#fff}
 .buy .s{grid-column:1/-1;background:var(--acc);color:#0f1d1c}
 .empty{padding:40px;text-align:center;color:var(--mut);grid-column:1/-1}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-.about img{width:100%;max-width:340px;aspect-ratio:1;object-fit:cover;border-radius:24px;border:6px solid var(--acc);background:var(--court)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.about img{width:100%;height:auto;max-width:520px;object-fit:cover;border-radius:24px;border:6px solid var(--acc);background:var(--court)}
 .about ul{padding-left:20px}
 .brands{display:flex;flex-wrap:wrap;gap:10px}
 .brands span{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600}
@@ -129,13 +131,13 @@ button{font:inherit}
 .work p{max-width:46em;opacity:.92}
 footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-@media(max-width:820px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.about img{max-width:240px}}
+@media(max-width:820px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.about img{max-width:100%}}
 @media(prefers-reduced-motion:no-preference){#shuttle{animation:fly 3.4s ease-in-out infinite alternate}@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-22px,12px)}}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><img src="https://yt3.googleusercontent.com/XjlcElaX4BhGo-ukSpiiwlYbyPH9lLUDWUS4go2SonChpHyug6Muk0yBRrWUkW_NmzTVuiB7wg=s120-c-k-c0x00ffffff-no-rj" alt="" onerror="this.style.visibility='hidden'">Karan Sharma Badminton</a>
+  <a class="brand" href="#top"><img src="images/karan-avatar.webp" alt="" onerror="this.style.visibility='hidden'">Karan Sharma Badminton</a>
   <div class="links"><a href="#shop">Shop</a><a href="#codes">Codes</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#work">Brands</a></div>
 </div></nav>
 
@@ -171,8 +173,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <ellipse cx="0" cy="6" rx="10" ry="8" fill="#d7f531"/>
       </g></g>
     </svg>
-    <div class="portrait"><img id="photo" src="https://yt3.googleusercontent.com/XjlcElaX4BhGo-ukSpiiwlYbyPH9lLUDWUS4go2SonChpHyug6Muk0yBRrWUkW_NmzTVuiB7wg=s800-c-k-c0x00ffffff-no-rj" alt="Karan Sharma" onerror="this.style.display='none'"></div>
-    <div class="tag">🏸 Player · Reviewer · Creator</div>
+    <img class="cut" src="images/karan-hero.webp" alt="Karan Sharma pointing to his discount codes" width="1600" height="1428" fetchpriority="high">
+    <div class="tag">Player · Reviewer · Creator</div>
   </div>
 </div></header>
 
@@ -205,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 </div></section>
 
 <section id="about" class="band" style="padding-top:0"><div class="wrap about">
-  <img src="https://yt3.googleusercontent.com/XjlcElaX4BhGo-ukSpiiwlYbyPH9lLUDWUS4go2SonChpHyug6Muk0yBRrWUkW_NmzTVuiB7wg=s800-c-k-c0x00ffffff-no-rj" alt="Karan Sharma" onerror="this.style.display='none'">
+  <img src="images/karan-court.webp" alt="Karan Sharma on a badminton court with a Li-Ning racket" width="2048" height="1670" loading="lazy">
   <div>
     <h2>About Karan</h2>
     <p>I'm Karan Sharma, a badminton player from Jodhpur, Rajasthan. I test rackets the way you'd actually use them: smashes, drives, net play and defence, often over weeks of club play. Then I tell you plainly who each racket is for and whether it's worth the price.</p>
