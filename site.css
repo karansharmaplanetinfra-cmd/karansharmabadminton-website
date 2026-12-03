@@ -87,3 +87,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 .pb .br{color:var(--court)!important}.code{border-top:3px solid var(--court)}.tag{background:var(--acc)!important;color:#04121b!important}.portrait{border-color:var(--court)}
 nav{background:rgba(10,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c222c}
+.tag{left:12px!important;transform:none!important;max-width:calc(100% - 24px);white-space:normal}
+@media(max-width:600px){.tag{font-size:13px;padding:6px 12px}.hero h1{font-size:clamp(40px,12vw,56px)}}
