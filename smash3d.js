@@ -11,7 +11,7 @@ function start() {
   const img = new Image(), rk = new Image();
   let loaded = 0; const ready = () => { if (++loaded === 2) go(); };
   img.onload = rk.onload = ready;
-  img.src = '/images/karan-avatar.webp'; rk.src = '/images/karan-racket.webp';
+  img.src = '/images/karan-avatar.webp'; rk.src = '/images/karan-racket1.webp';
 
   // logical stage: 1000 wide, 900 tall, ground at y = 880
   const SW = 860, SH = 900, GROUND = 835;
