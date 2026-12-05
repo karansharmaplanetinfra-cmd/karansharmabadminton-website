@@ -17,7 +17,7 @@ h2{font-size:clamp(32px,4.2vw,50px);margin-bottom:10px;font-style:italic;text-tr
 nav{position:sticky;top:0;z-index:20;background:var(--court2);color:#fff}
 nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
 nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-size:22px}
-nav .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--court)}
+nav .brand img{width:36px;height:36px;border-radius:9px}
 nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
 nav .links a{text-decoration:none;padding:10px 0;opacity:.88;font-weight:500}
 nav .links a:hover{opacity:1;color:var(--acc)}
