@@ -63,11 +63,39 @@
 .res h2{margin-top:10px}
 @media(max-width:820px){.rv{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+nav .links a.navcta{background:var(--court);color:#fff;opacity:1;padding:8px 16px;border-radius:999px;font-weight:700;box-shadow:0 4px 16px rgba(255,90,31,.4)}
+nav .links a.navcta:hover{color:#fff;filter:brightness(1.1)}
+.kick{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+.lead{max-width:48em;font-size:18px;line-height:1.6}
+.wwk{background:radial-gradient(120% 90% at 100% 0,rgba(255,90,31,.35),transparent 60%),linear-gradient(160deg,#1a0f0a,#0d1015 70%);border-top:3px solid var(--court);border-bottom:3px solid var(--court)}
+.wwk h2{font-size:clamp(40px,6vw,76px)}.wwk .kick{color:var(--court)}
+.wgrid,.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:26px 0}
+.wc{background:rgba(22,27,35,.85);border:1px solid var(--bd);border-radius:18px;padding:20px;transition:transform .2s,border-color .2s}
+.wc:hover{transform:translateY(-4px);border-color:var(--court)}
+.wc b{font:800 30px "Barlow Condensed",sans-serif;color:var(--court)}
+.wc h3,.ic h3{font-size:21px;margin:6px 0 8px}.wc p,.ic p{margin:0;color:var(--mut);line-height:1.55}
+.wrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0 22px}
+.lbl{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.brands .hot{background:var(--court);border-color:var(--court);color:#fff}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--mut)}
+.steps li b{display:block;color:var(--ink)}.steps li b:before{content:counter(st) ". ";color:var(--acc)}
+.itc{background:linear-gradient(160deg,#0b1626,#0d1015 75%);border-top:1px solid #1d3550}
+.itc .kick{color:var(--acc)}
+.ic{background:#111b29;border:1px solid #1f3149;border-top:3px solid var(--acc);border-radius:14px;padding:20px}
+.itc .btn.p{background:var(--acc);border-color:var(--acc);color:#04121b;box-shadow:0 8px 28px rgba(25,181,254,.35)}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.duo a{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-size:15px;text-decoration:none}
+.duo a:hover{border-color:var(--acc)}.duo a b{color:var(--court);margin-right:6px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+footer a{color:inherit}
+@media(max-width:600px){nav{position:static}}
+</style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="/images/karan-avatar.webp" alt="" onerror="this.style.visibility='hidden'">Karan Sharma Badminton</a>
-  <div class="links"><a href="/racket-finder.html">Racket Finder</a><a href="#shop">Shop</a><a href="/best-badminton-rackets-under-2000.html">Best Rackets</a><a href="#codes">Codes</a><a href="/brands.html">Brands</a></div>
+  <div class="links"><a href="/racket-finder.html">Racket Finder</a><a href="#shop">Shop</a><a href="/best-badminton-rackets-under-2000.html">Best Rackets</a><a href="#codes">Codes</a><a href="/brands.html">Brands</a><a href="#it">IT &amp; Consulting</a><a class="navcta" href="#work">Work With Karan</a></div>
 </div></nav>
 
 <header id="top" class="hero band"><div class="wrap">
@@ -133,11 +161,29 @@
   <div class="shop" id="guides"></div>
 </div></section>
 
+<section id="work" class="band wwk"><div class="wrap">
+  <p class="kick">Brands · Academies · Events</p>
+  <h2>Work With Karan</h2>
+  <p class="lead">Launching a racket, shoe or shuttle? I test it on court, tell players honestly who it's for, and put it in front of badminton players in India and worldwide on YouTube, Instagram, Facebook, X and this site.</p>
+  <div class="wgrid">
+    <div class="wc"><b>01</b><h3>Dedicated reviews</h3><p>An in-depth YouTube review after real club play: smashes, drives, net play and defence, with a clear verdict on who should buy it.</p></div>
+    <div class="wc"><b>02</b><h3>Shorts &amp; Reels</h3><p>Unboxings, first hits and launch-day clips across YouTube Shorts, Instagram Reels, Facebook and X.</p></div>
+    <div class="wc"><b>03</b><h3>Codes &amp; shop listing</h3><p>An exclusive discount code plus a review page and buy buttons in my shop, like my current Hundred, Li-Ning and Maxbolt partnerships.</p></div>
+    <div class="wc"><b>04</b><h3>Events &amp; academies</h3><p>Coverage of tournaments, club events and academy launches, from All India ranking events to local leagues.</p></div>
+  </div>
+  <div class="wrow">
+    <div><span class="lbl">Code partners</span><div class="brands"><span class="hot">Hundred</span><span class="hot">Li-Ning</span><span class="hot">Maxbolt</span></div></div>
+    <div><span class="lbl">Also reviewed</span><div class="brands"><span>Yonex</span><span>Victor</span><span>Tanso</span><span>Alp Sports</span><span>JNICE</span><span>Apacs</span><span>Babolat</span><span>Nivia</span></div></div>
+  </div>
+  <ol class="steps"><li><b>Send the brief</b>Product, timeline and what you want players to know.</li><li><b>I test it on court</b>Real play, not a desk unboxing.</li><li><b>It goes live</b>Video, Shorts, a review page here and posts on every channel.</li></ol>
+  <div class="btns"><a class="btn p" href="https://www.instagram.com/karan.sharma.badminton/">Message on Instagram</a><a class="btn" href="https://x.com/KaranBadminton">Message on X</a><a class="btn" href="https://www.facebook.com/karanbadminton">Message on Facebook</a></div>
+</div></section>
+
 <section id="about" class="band" style="padding-top:0"><div class="wrap about">
   <img src="/images/karan-court.webp" alt="Karan Sharma on a badminton court with a Li-Ning racket" width="2048" height="1670" loading="lazy">
   <div>
     <h2>About Karan</h2>
-    <p class="duo"><span><b>9 to 5</b> Oracle Project Manager</span><span><b>After 5pm</b> Badminton creator</span></p>
+    <p class="duo"><a href="#it"><b>9 to 5</b> Oracle Project Manager</a><span><b>After 5pm</b> Badminton creator</span></p>
     <p>I'm Karan Sharma from Jodhpur, Rajasthan. By day I'm an <strong>Oracle Fusion Cloud implementation project manager</strong> at a global IT company, leading ERP, HCM and SCM transformation projects for clients across India and the Middle East.</p>
     <p>Badminton is my passion. After work I'm on court, testing rackets the way you'd actually use them: smashes, drives, net play and defence, often over weeks of club play. Then I tell you plainly who each racket is for and whether it's worth the price.</p>
     <p>I bring the same discipline from project delivery to every review: clear criteria, honest testing and no-nonsense recommendations. Beyond reviews I film All India ranking tournaments, club matches and coaching tips for players at every level.</p>
@@ -153,14 +199,22 @@
 </div></section>
 <style>.duo{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.duo span{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-size:15px}.duo b{color:var(--court);margin-right:6px;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}.about .duo-img{grid-column:1/-1;max-width:100%;border-color:var(--court)}</style>
 
-<section id="work" class="band work"><div class="wrap">
-  <h2>Brands: work with me</h2>
-  <p>I make in-depth racket reviews, head-to-head comparisons, unboxings, on-court tests and Shorts for badminton players in India and worldwide. Brands I've reviewed:</p>
-  <div class="brands" style="margin:16px 0 22px;color:#0f1d1c"><span>Hundred</span><span>Li-Ning</span><span>Maxbolt</span><span>Yonex</span><span>Victor</span><span>Tanso</span><span>Alp Sports</span><span>JNICE</span><span>Apacs</span><span>Babolat</span><span>Nivia</span></div>
-  <div class="btns"><a class="btn p" href="https://x.com/KaranBadminton">Message on X</a><a class="btn" href="https://www.facebook.com/karanbadminton">Message on Facebook</a></div>
+<section id="it" class="band itc"><div class="wrap">
+  <p class="kick">Oracle Fusion Cloud · Project Delivery</p>
+  <h2>IT Career &amp; Consulting</h2>
+  <p class="lead">Away from the court, I'm an Oracle Fusion Cloud implementation project manager. I lead ERP (Finance and Procurement), HCM and SCM programmes for clients across India and the Middle East, from mobilisation to go-live.</p>
+  <div class="igrid">
+    <div class="ic"><h3>Oracle Fusion advisory</h3><p>Readiness, scope and phasing, data migration and integration planning, and what to expect from an implementation partner.</p></div>
+    <div class="ic"><h3>Project &amp; PMO set-up</h3><p>Baseline plans, RAID logs, weekly status dashboards, steering-committee reporting and go-live cutover planning.</p></div>
+    <div class="ic"><h3>Career mentoring</h3><p>For consultants and PMs moving into Oracle Cloud or project management: CV review, interview preparation and choosing a career path.</p></div>
+    <div class="ic"><h3>Talks &amp; sessions</h3><p>College and corporate sessions on ERP careers, delivering cloud projects, and building a passion alongside a full-time career.</p></div>
+  </div>
+  <div class="btns"><a class="btn p" href="https://www.linkedin.com/in/karan-kumar-sharma-a69728159/">Connect on LinkedIn</a><a class="btn" href="#about">More about me</a></div>
+  <p class="note">Advisory and mentoring are by arrangement, separate from my current client engagements.</p>
 </div></section>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Karan Sharma Badminton · Jodhpur, India</span><span>Badminton racket reviews · Hundred · Li-Ning · Maxbolt</span></div></footer>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Karan Sharma Badminton · Jodhpur, India</span><span><a href="#work">Work With Karan</a> · <a href="#it">IT Career &amp; Consulting</a> · Badminton reviews · Hundred · Li-Ning · Maxbolt</span></div></footer>
 
 <script>{
 /* ===== Affiliate settings: paste your IDs here ===== */
