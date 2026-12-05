@@ -1,6 +1,6 @@
 /* ===== Site settings: fill these in ===== */
 window.KS = {
-  EMAIL: '',          // business email, e.g. 'collab@karansharmabadminton.in'
+  EMAIL: 'kk.sharma@hotmail.co.uk',          // business email, e.g. 'collab@karansharmabadminton.in'
   TOPMATE: '',        // your Topmate profile, e.g. 'https://topmate.io/karansharma'
   TOPMATE_SERVICES: { // optional: service links from Topmate, else the profile link is used
     brand: '', it: '', oracle: '', racket: ''
