@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e8430f"/></linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0d1015"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="url(#g)"/>
-  <path d="M9 50 Q24 14 55 11" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
-  <g transform="translate(49 12) rotate(-75)">
-    <path d="M-5 -4 L5 -4 L3 6 L-3 6Z" fill="#fff"/>
-    <path d="M-5 -4 L-3 6 M0 -4 L0 6 M5 -4 L3 6" stroke="#19b5fe" stroke-width="1"/>
-    <circle cx="0" cy="8" r="3" fill="#19b5fe"/>
-  </g>
-  <text x="30" y="47" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="27" fill="#fff" letter-spacing="-1">KS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e8430f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0d1015"/><g stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"><path d="M6 22H20"/><path d="M3 32H17"/><path d="M6 42H20"/></g><text x="38" y="44" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#fff" letter-spacing="-1">KS</text><g transform="translate(51 15) rotate(-75) scale(.9)"><path d="M-5 -4 L5 -4 L3 6 L-3 6Z" fill="#fff"/><path d="M-5 -4 L-3 6 M0 -4 L0 6 M5 -4 L3 6" stroke="#ff5a1f" stroke-width="1"/><circle cx="0" cy="8" r="3" fill="#ff5a1f"/></g></svg>
