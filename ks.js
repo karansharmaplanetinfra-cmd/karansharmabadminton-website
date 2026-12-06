@@ -418,3 +418,187 @@ window.KS = {
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+
+/* ============================================================
+   ks-motion v2  ·  smooth feel
+   Smooth scrolling, auto-hiding glass menu, page transitions,
+   smash-in headline, spotlight cards, magnetic buttons,
+   brand ticker and product image zoom.
+   Skipped for visitors who prefer reduced motion (?motion=on previews it).
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__ksMotion2) return; window.__ksMotion2 = 1;
+  var D = document, R = D.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/[?&]motion=on/.test(location.search)) reduce = false;
+  if (reduce) return;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
+
+  var css = [
+    /* page transitions between pages (Chrome, Edge, Safari 18+) */
+    '@view-transition{navigation:auto}',
+    '::view-transition-old(root){animation:ksvtOut .28s cubic-bezier(.4,0,1,1) both}',
+    '::view-transition-new(root){animation:ksvtIn .45s cubic-bezier(.2,.8,.2,1) both}',
+    '@keyframes ksvtOut{to{opacity:0;transform:translateY(-14px) scale(.99)}}',
+    '@keyframes ksvtIn{from{opacity:0;transform:translateY(18px)}}',
+    /* smooth scroll engine */
+    'html.lenis,html.lenis body{height:auto}',
+    '.lenis.lenis-smooth{scroll-behavior:auto!important}',
+    '.lenis.lenis-stopped{overflow:hidden}',
+    /* glass menu that hides on scroll down and returns on scroll up */
+    'nav.mnav{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-color .3s,backdrop-filter .3s}',
+    'nav.mnav.ksnav-s{background-color:rgba(10,12,16,.72)!important;backdrop-filter:blur(16px) saturate(160%)!important;-webkit-backdrop-filter:blur(16px) saturate(160%)!important;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,90,31,.35)}',
+    'nav.mnav.ksnav-h{transform:translateY(-110%)}',
+    /* headline smash-in */
+    'ks-c{display:inline-block;opacity:0;transform:translateY(-.9em) rotate(-8deg) scale(1.3);filter:blur(4px);animation:kschar .55s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--cd)}',
+    '@keyframes kschar{to{opacity:1;transform:none;filter:none}}',
+    '.kshit{animation:kshit .4s ease-out}',
+    '@keyframes kshit{0%{transform:translateX(0)}20%{transform:translateX(-4px) skewX(-3deg)}45%{transform:translateX(3px)}70%{transform:translateX(-1px)}100%{transform:none}}',
+    '.hero h1 .kshl{position:relative;display:block;width:fit-content}',
+    'ks-w{display:inline-block;white-space:nowrap}',
+    '.ksshow ks-c{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}',
+    '.hero h1 .kshl::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.08em;border-radius:9px;background:linear-gradient(90deg,#ff5a1f,#19b5fe);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}',
+    '.hero h1.ksdone .kshl::after{transform:scaleX(1)}',
+    /* spotlight glow that follows the cursor on cards */
+    '.ksspot{position:relative;isolation:isolate}',
+    '.ksglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,90,31,.16),transparent 65%)}',
+    '.ksspot:hover>.ksglow{opacity:1}',
+    '.ksspot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;transition:opacity .35s;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,90,31,.9),rgba(25,181,254,.5) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}',
+    '.ksspot:hover::after{opacity:1}',
+    /* product cards: lift, image zoom, review badge slide */
+    '#shop article.p{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .7s ease}',
+    '#shop article.p:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}',
+    '#shop article.p .thumb{overflow:hidden}',
+    '#shop article.p .thumb img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s}',
+    '#shop article.p:hover .thumb img{transform:scale(1.08);filter:saturate(1.15)}',
+    '#shop article.p .play{transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s}',
+    '#shop article.p:hover .play{transform:translateY(-3px) scale(1.06)}',
+    /* buttons: press feel + magnetic pull */
+    '.btn,.navcta,.chip,.copy{transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .2s,border-color .2s}',
+    '.ksm .btn.ksr.ksin{transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .7s ease,box-shadow .25s}',
+    '.btn:active,.navcta:active,.chip:active,.copy:active{transform:scale(.95)!important}',
+    /* brand ticker */
+    '.ksticker{overflow:hidden;max-width:100%;min-width:0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}',
+    '.ksticker>.kstrack{display:flex;gap:inherit;width:max-content;flex-wrap:nowrap!important;animation:kstick 22s linear infinite}',
+    '.ksticker>.kstrack>*{flex:none;white-space:nowrap}',
+    '.ksticker:hover>.kstrack{animation-play-state:paused}',
+    '@keyframes kstick{to{transform:translateX(-50%)}}'
+  ].join('\n');
+  var st = D.createElement('style'); st.id = 'ks-motion2-css'; st.textContent = css; D.head.appendChild(st);
+
+  /* 1. Smooth scrolling (desktop mouse/trackpad only; phones already scroll smoothly) */
+  function smooth() {
+    if (!fine) return;
+    var s = D.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
+    s.onload = function () {
+      if (!window.Lenis) return;
+      R.style.scrollBehavior = 'auto';
+      var nav = D.querySelector('nav.mnav'), off = -((nav && nav.offsetHeight) || 0) - 8;
+      var lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, anchors: { offset: off } });
+      window.ksLenis = lenis;
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      $$('#kstop').forEach(function (b) { b.addEventListener('click', function () { lenis.scrollTo(0, { duration: 1.4 }); }); });
+    };
+    D.head.appendChild(s);
+  }
+
+  /* 2. Glass menu: blurs once you scroll, hides going down, slides back going up */
+  function navFx() {
+    var nav = D.querySelector('nav.mnav'); if (!nav) return;
+    var last = scrollY, tick = false;
+    function upd() {
+      tick = false;
+      var y = scrollY, down = y > last + 4, up = y < last - 4;
+      nav.classList.toggle('ksnav-s', y > 20);
+      if (down && y > 320 && !nav.matches(':focus-within, :hover')) nav.classList.add('ksnav-h');
+      else if (up || y < 320) nav.classList.remove('ksnav-h');
+      if (down || up) last = y;
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* 3. Headline letters smash in one by one */
+  function headline() {
+    var h = D.querySelector('.hero h1'); if (!h || h.dataset.kssplit) return;
+    h.dataset.kssplit = 1;
+    var label = h.textContent.replace(/\s+/g, ' ').trim();
+    h.setAttribute('aria-label', label);
+    $$(':scope > span', h).forEach(function (sp) { sp.classList.add('kshl'); });
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = D.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (word) {
+            if (!word) return;
+            if (/^\s+$/.test(word)) { frag.appendChild(D.createTextNode(' ')); return; }
+            var w = D.createElement('ks-w'); w.setAttribute('aria-hidden', 'true');
+            word.split('').forEach(function (ch) {
+              var s = D.createElement('ks-c'); s.textContent = ch;
+              s.style.setProperty('--cd', (0.15 + i++ * 0.045) + 's'); w.appendChild(s);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    })(h);
+    var total = (0.15 + i * 0.045 + 0.45) * 1000;
+    setTimeout(function () { h.classList.add('kshit', 'ksdone'); }, total);
+    setTimeout(function () { h.classList.add('ksshow'); }, total + 1500);   // safety: never leave the headline hidden
+  }
+
+  /* 4. Spotlight glow + glowing border that follows the cursor */
+  function spotlight() {
+    if (!fine) return;
+    $$('.code, .wc, .cc, #shop article.p, .ytstore').forEach(function (c) {
+      if (c.classList.contains('ksspot')) return;
+      if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+      c.classList.add('ksspot');
+      var g = D.createElement('span'); g.className = 'ksglow'; c.insertBefore(g, c.firstChild);
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* 5. Magnetic buttons: drift toward the cursor a few pixels */
+  function magnetic() {
+    if (!fine) return;
+    $$('.btn, .navcta').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+        b.style.transform = 'translate(' + (x * 8).toFixed(1) + 'px,' + (y * 6 - 2).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  /* 6. "Also reviewed" brands scroll as an endless ticker */
+  function ticker() {
+    $$('.wrow > div').forEach(function (d) {
+      var lbl = d.querySelector('.lbl'), b = d.querySelector('.brands');
+      if (!lbl || !b || !/also/i.test(lbl.textContent) || b.classList.contains('ksticker')) return;
+      var items = Array.prototype.slice.call(b.children); if (items.length < 4) return;
+      var track = D.createElement('div'); track.className = 'kstrack';
+      items.forEach(function (it) { track.appendChild(it); });
+      items.forEach(function (it) { var c = it.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+      b.appendChild(track); b.classList.add('ksticker');
+    });
+  }
+
+  function init() {
+    try { headline(); } catch (e) {}
+    try { navFx(); } catch (e) {}
+    try { spotlight(); magnetic(); } catch (e) {}
+    try { ticker(); } catch (e) {}
+    try { smooth(); } catch (e) {}
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
+})();
