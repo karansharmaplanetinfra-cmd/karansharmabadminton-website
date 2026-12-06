@@ -602,3 +602,70 @@ window.KS = {
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+
+/* ============================================================
+   ks-analytics  ·  GoatCounter (karansharma123)
+   Counts page visits on every page, plus clicks on:
+   Amazon / Flipkart / Myntra buy links, discount-code copies,
+   booking + brand-brief buttons, YouTube / Instagram / socials,
+   YouTube Store, Racket Finder and review pages.
+   Dashboard: https://karansharma123.goatcounter.com
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__ksGC) return; window.__ksGC = 1;
+  var D = document;
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+
+  var s = D.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://karansharma123.goatcounter.com/count');
+  D.head.appendChild(s);
+
+  function slug(t) { return String(t || '').toLowerCase().replace(/₹/g, 'rs').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item'; }
+  function productName(el) {
+    var card = el.closest('article, .rv, .facts, .card, .pc, .p');
+    var h = card && card.querySelector('h1, h2, h3');
+    return h ? h.textContent.trim() : D.title.replace(/\s*[|·-].*$/, '');
+  }
+  function send(path, title) {
+    var go = function () {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true });
+    };
+    if (window.goatcounter && window.goatcounter.count) go(); else setTimeout(go, 800);
+  }
+
+  D.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+
+    var copy = t.closest('.copy');
+    if (copy) { var code = copy.dataset.c || copy.textContent.trim(); send('code-copy-' + slug(code), 'Copied code ' + code); return; }
+
+    var a = t.closest('a[href]'); if (!a) return;
+    var h = a.href || '', txt = a.textContent.replace(/\s+/g, ' ').trim();
+    var host = ''; try { host = new URL(h, location.href).hostname; } catch (err) {}
+
+    if (/amazon\.|amzn\./.test(host)) return send('buy-amazon-' + slug(productName(a)), 'Amazon: ' + productName(a));
+    if (/flipkart\.|fktr\.in|ekaro|earnkaro/.test(host)) return send('buy-flipkart-' + slug(productName(a)), 'Flipkart: ' + productName(a));
+    if (/myntra\./.test(host)) return send('buy-myntra-' + slug(productName(a)), 'Myntra: ' + productName(a));
+    if (/hundred|li-?ning|maxbolt/.test(host)) return send('brand-store-' + slug(host), 'Brand store: ' + host);
+    if (/topmate\.io/.test(host) || a.hasAttribute('data-book') || /^mailto:.*booking/i.test(h)) return send('book-' + slug(a.dataset.book || a.dataset.title || txt), 'Booking: ' + (a.dataset.title || txt));
+    if (/^mailto:/i.test(h)) return send('email-' + slug(txt), 'Email: ' + txt);
+    if (/youtube\.com/.test(host) && /\/store/.test(h)) return send('youtube-store', 'YouTube Store');
+    if (/youtube\.com|youtu\.be/.test(host)) return send(/sub_confirmation/.test(h) ? 'youtube-subscribe' : 'youtube-' + slug(txt), 'YouTube: ' + txt);
+    if (/instagram\.com/.test(host)) return send('social-instagram', 'Instagram');
+    if (/(^|\.)x\.com|twitter\.com/.test(host)) return send('social-x', 'X');
+    if (/facebook\.com/.test(host)) return send('social-facebook', 'Facebook');
+    if (/linkedin\.com/.test(host)) return send('social-linkedin', 'LinkedIn');
+    if (host === location.hostname) {
+      if (/brand-enquiry|#brief/.test(h)) return send('brand-brief', 'Brand brief');
+      if (/racket-finder/.test(h)) return send('racket-finder', 'Racket Finder');
+    }
+  }, true);
+
+  D.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'brief') send('brand-brief-submitted', 'Brand brief submitted');
+  }, true);
+})();
