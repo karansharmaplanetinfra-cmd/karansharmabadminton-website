@@ -153,6 +153,27 @@ footer a{color:inherit}
   </div>
 </div></section>
 
+<section id="rally" class="band" style="padding-top:0"><div class="wrap">
+  <style>
+  .rally-stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--bd);background:#07090d;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .rally-stage canvas{display:block;width:100%;aspect-ratio:16/7}
+  .rally-score{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:italic 700 clamp(14px,2vw,20px) "Barlow Condensed",sans-serif;letter-spacing:.08em;background:rgba(13,16,21,.75);border:1px solid var(--bd);border-radius:999px;padding:5px 16px;white-space:nowrap}
+  .rally-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+  .rally-head .kick{color:var(--court)}.rally-head p.lead{margin:0}
+  @media(max-width:620px){.rally-stage canvas{aspect-ratio:16/9}}
+  </style>
+  <div class="rally-head">
+    <div><p class="kick">Tested in real rallies</p><h2>Every racket. Every shot.</h2>
+    <p class="lead">Smash, defence, net play, drives and control: I test each racket through full rallies, not just one big smash.</p></div>
+    <a class="btn p" href="/racket-finder.html">Find my racket</a>
+  </div>
+  <div class="rally-stage">
+    <canvas id="rallyCanvas" role="img" aria-label="Animated badminton rally between two players: serve, clears, drop, net shot, jump smash, block and a winning kill"></canvas>
+    <div class="rally-score" id="rallyScore" aria-hidden="true">KARAN 0 – 0 RIVAL</div>
+  </div>
+  <script src="/rally.js" defer></script>
+</div></section>
+
 <section id="shop" class="band" style="padding-top:0"><div class="wrap">
   <h2>Shop everything I've tested</h2>
   <div class="ytstore" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(110deg,#1a0f0a,#161b23);border:1px solid #ff5a1f;border-radius:16px;padding:16px 20px;margin:0 0 28px"><div><b style="font-size:18px">Shop everything on my YouTube Store</b><div style="color:var(--mut);font-size:14px">Rackets by budget, shoes &amp; shuttles · buy on Amazon, Flipkart &amp; Myntra in one tap</div></div><a class="btn p" href="https://www.youtube.com/@karan.sharma.badminton/store" target="_blank" rel="noopener">Open my YouTube Store</a></div>
