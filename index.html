@@ -168,24 +168,10 @@ footer a{color:inherit}
     <a class="btn p" href="/racket-finder.html">Find my racket</a>
   </div>
   <div class="rally-stage">
-    <style>
-    .rally-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#07090d}
-    .rally-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,13,0) 55%,rgba(7,9,13,.75))}
-    .rally-tag{position:absolute;left:18px;bottom:14px;font:italic 700 clamp(18px,2.6vw,30px) "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff}
-    .rally-tag b{color:#ff5a1f}
-    .rally-pp{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(13,16,21,.6);color:#fff;font:700 14px Barlow,sans-serif;cursor:pointer}
-    .rally-credit{position:absolute;right:18px;bottom:16px;font-size:12px;color:rgba(255,255,255,.6);text-decoration:none}
-    </style>
-    <video id="rallyVideo" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/8053649/pexels-photo-8053649.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280&amp;h=720&amp;fit=crop" aria-label="Two players in a badminton rally on an indoor court">
-      <source src="https://videos.pexels.com/video-files/8053649/8053649-hd_1920_1080_25fps.mp4" type="video/mp4" media="(min-width: 760px)">
-      <source src="https://videos.pexels.com/video-files/8053649/8053649-sd_960_540_25fps.mp4" type="video/mp4">
-    </video>
-    <div class="rally-shade"></div>
-    <div class="rally-tag">Real rallies. <b>Honest reviews.</b></div>
-    <a class="rally-credit" href="https://www.pexels.com/video/two-women-playing-badminton-8053649/" target="_blank" rel="noopener">Video: Pexels</a>
-    <button class="rally-pp" id="rallyPP" type="button" aria-label="Pause video">&#10074;&#10074;</button>
-    <script>(function(){var v=document.getElementById('rallyVideo'),b=document.getElementById('rallyPP');if(!v||!b)return;function s(){var p=v.paused;b.innerHTML=p?'&#9654;':'&#10074;&#10074;';b.setAttribute('aria-label',p?'Play video':'Pause video')}b.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',s);v.addEventListener('pause',s);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=on/.test(location.search)){v.removeAttribute('autoplay');v.pause()}s()})();</script>
+    <canvas id="rallyCanvas" role="img" aria-label="Animated badminton rally between two players: serve, clears, drop, net shot, jump smash, block and a winning kill"></canvas>
+    <div class="rally-score" id="rallyScore" aria-hidden="true">KARAN 0 – 0 RIVAL</div>
   </div>
+  <script src="/rally.js" defer></script>
 </div></section>
 
 <section id="shop" class="band" style="padding-top:0"><div class="wrap">
