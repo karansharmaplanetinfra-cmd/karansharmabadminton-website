@@ -1,3 +1,6 @@
+/* Google tag (GTM-56SCG93X) – loaded on every page */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-56SCG93X';document.head.appendChild(s);})();
 /* ===== Site settings: fill these in ===== */
 window.KS = {
   EMAIL: 'kk.sharma@hotmail.co.uk',          // business email, e.g. 'collab@karansharmabadminton.in'
