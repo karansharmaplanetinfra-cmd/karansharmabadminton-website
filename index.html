@@ -51,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/ks.css"><style>
+<link rel="stylesheet" href="/site.css?v=3"><link rel="stylesheet" href="/ks.css?v=3"><style>
 .crumb{font-size:14px;color:var(--mut);margin-bottom:10px}.crumb a{color:inherit}
 .rv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -330,6 +330,6 @@ document.getElementById('guides').innerHTML=G.map(([n,id])=>`<article class="p">
 document.getElementById('yr').textContent=new Date().getFullYear();
 for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);try{gtag('event','copy_code',{code:b.dataset.c})}catch(_){}b.textContent='Copied ✓'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)})}
 }</script>
-<script src="/ks.js"></script>
+<script src="/ks.js?v=3"></script>
 </body>
 </html>
