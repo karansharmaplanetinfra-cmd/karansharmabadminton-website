@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/images/logo.svg" type="image/svg+xml"><link rel="icon" href="/images/logo-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/images/logo-180.png">
 <title>Badminton Racket Reviews &amp; Buying Guides | Karan Sharma</title>
-<meta name="description" content="Karan Sharma Badminton – honest badminton racket reviews from Jodhpur, India. Shop 56 tested rackets, shoes and shuttles with discount codes for Hundred, Li-Ning and Maxbolt.">
+<meta name="description" content="Karan Sharma Badminton – honest badminton racket reviews from Jodhpur, India. Shop 56 tested rackets, shoes and shuttles with discount codes for Hundred,…">
 <link rel="canonical" href="https://karansharmabadminton.in/">
 <meta property="og:title" content="Karan Sharma Badminton – Racket Reviews, Shop & Discount Codes">
-<meta property="og:description" content="Honest badminton racket reviews. Shop every racket I've tested and save with my Hundred, Li-Ning and Maxbolt codes.">
+<meta property="og:description" content="Karan Sharma Badminton – honest badminton racket reviews from Jodhpur, India. Shop 56 tested rackets, shoes and shuttles with discount codes for Hundred,…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karansharmabadminton.in/">
 <meta property="og:image" content="https://karansharmabadminton.in/images/og.jpg">
@@ -92,7 +92,7 @@ footer a{color:inherit}
 </head>
 <body>
 <nav class="mnav"><div class="wrap">
-  <a class="brand2" href="/"><img src="/images/karan-head.webp" alt="Karan Sharma"><span><b>KARAN SHARMA</b><small>CREATOR · REVIEWER · IT PROFESSIONAL</small></span></a>
+  <a class="brand2" href="/"><img src="/images/karan-head.webp" alt="Karan Sharma" width="44" height="44"><span><b>KARAN SHARMA</b><small>CREATOR · REVIEWER · IT PROFESSIONAL</small></span></a>
   <div class="menus">
     <div class="dd"><button type="button" aria-haspopup="true">Badminton &amp; Sports</button><div class="ddm">
       <a href="/">Home</a><a href="/racket-finder.html">Racket Finder</a><a href="/#shop">Shop &amp; Reviews</a><a href="/reviews.html">All Reviews A–Z</a><a href="https://www.youtube.com/@karan.sharma.badminton/store" target="_blank" rel="noopener">YouTube Store</a><a href="/best-badminton-rackets-under-2000.html">Best Rackets</a><a href="/best-badminton-rackets-under-1000.html">Best Rackets Under ₹1,000</a><a href="/best-badminton-rackets-under-1500.html">Best Rackets Under ₹1,500</a><a href="/best-badminton-rackets-under-3000.html">Best Rackets Under ₹3,000</a><a href="/best-badminton-rackets-under-4000.html">Best Rackets Under ₹4,000</a><a href="/best-badminton-racket-for-beginners.html">Best Racket For Beginners</a><a href="/best-badminton-racket-for-smash.html">Best Racket For Smash</a><a href="/best-badminton-racket-for-doubles.html">Best Racket For Doubles</a><a href="/#codes">Discount Codes</a><a href="/#work">Brand Collaborations</a><a href="/consulting.html#gear">Badminton Consultancy</a>
@@ -288,14 +288,14 @@ const FKL={"hundred-z-tronic-100-ti-review":"ZxVIX12","hundred-flareon-700-revie
 const yt=id=>'https://www.youtube.com/watch?v='+id;
 const th=id=>'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
 
-const thumb=(id,label)=>`<a class="thumb" href="${yt(id)}" aria-label="Watch review: ${esc(label)}"><span class="ph">${esc(label)}</span><img loading="lazy" src="${th(id)}" alt="${esc(label)} badminton video review" onerror="this.remove()"><span class="play">▶ Watch review</span></a>`;
+const thumb=(id,label)=>`<a class="thumb" href="${yt(id)}" aria-label="Watch review: ${esc(label)}"><span class="ph">${esc(label)}</span><img loading="lazy" src="${th(id)}" width="320" height="180" alt="${esc(label)} badminton video review" onerror="this.remove()"><span class="play">▶ Watch review</span></a>`;
 
 const BANDS={"U2": "Under ₹2,000", "M": "₹2,000–5,000", "H": "₹5,000–10,000", "P": "₹10,000+"};
 function card([n,b,t,id,sl,st,az,bd]){const q=null;
   const term=q||(b+' '+n+(t==='Racket'?' badminton racket':t==='Shoes'?'':''));
   const code=CODE[b];
   const store=st;
-  return `<article class="p"><a class="thumb" href="/${sl}.html"><span class="ph">${esc(b+' '+n)}</span><img loading="lazy" src="${th(id)}" alt="${esc(b+' '+n)} badminton review" onerror="this.remove()"><span class="play">Read review</span></a><div class="pb"><span class="br">${esc(b)} · ${esc(BANDS[bd])}</span><h3><a href="/${sl}.html" style="text-decoration:none">${esc(n)}</a></h3>`+
+  return `<article class="p"><a class="thumb" href="/${sl}.html"><span class="ph">${esc(b+' '+n)}</span><img loading="lazy" src="${th(id)}" width="320" height="180" alt="${esc(b+' '+n)} badminton review" onerror="this.remove()"><span class="play">Read review</span></a><div class="pb"><span class="br">${esc(b)} · ${esc(BANDS[bd])}</span><h3><a href="/${sl}.html" style="text-decoration:none">${esc(n)}</a></h3>`+
    (code?`<span class="cd">Code: <b>${esc(code)}</b></span>`:'')+
    `<div class="buy"><a class="a" href="${az||amz(term)}" rel="sponsored noopener">Amazon</a><a class="f" href="${FKL[sl]?'https://fktr.in/'+FKL[sl]:fk(term)}" rel="sponsored noopener">Flipkart</a>`+
    (store?`<a class="s" href="${esc(store)}" rel="sponsored noopener">Buy from ${esc(b)}${code?' · code '+esc(code):''}</a>`:'')+
