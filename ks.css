@@ -47,3 +47,10 @@ nav.mnav .wrap{flex-wrap:nowrap}
 @media(max-width:900px){nav.mnav{position:relative;z-index:40}.brand2 small{font-size:10px;letter-spacing:.08em}}
 .dd>button{white-space:nowrap}@media(min-width:901px) and (max-width:1180px){.brand2 small{display:none}.dd>button{font-size:14px;padding:12px 7px}}
 @media(max-width:600px){.ptable thead{display:none}.ptable tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--bd)}.ptable td{border:0;padding:0}.ptable td:first-child{grid-column:1/-1;font-weight:600}.ptable td:nth-child(2){color:var(--mut)}.ptable td:last-child{grid-column:1/-1}}
+
+/* lightweight YouTube player: loads only on click */
+.yt{position:absolute;inset:0;display:block;cursor:pointer;background:#000}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#ff0000;box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .15s}
+.yt-play:after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.yt:hover .yt-play{transform:scale(1.08)}

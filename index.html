@@ -48,6 +48,8 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/ks.css"><style>
 .crumb{font-size:14px;color:var(--mut);margin-bottom:10px}.crumb a{color:inherit}
@@ -189,7 +191,7 @@ footer a{color:inherit}
       <div class="rs" data-id="HIc0XvEkLLs" data-t="Powerful badminton smash"></div>
       <div class="rs" data-id="P5WTprjtwb0" data-t="Powerful badminton rally"></div>
     </div>
-    <script>(function(){var auto=true;document.querySelectorAll('#rsRow .rs').forEach(function(d){var id=d.getAttribute('data-id'),t=d.getAttribute('data-t');var f=document.createElement('iframe');f.loading='lazy';f.title=t;f.allow='autoplay; encrypted-media; picture-in-picture';f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay='+(auto?1:0)+'&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&modestbranding=1';var a=document.createElement('a');a.href='https://www.youtube.com/shorts/'+id;a.target='_blank';a.rel='noopener';a.innerHTML='<span>'+t+' &#8599;</span>';a.title='Watch on YouTube';d.appendChild(f);d.appendChild(a)})})();</script>
+    <script>(function(){var row=document.getElementById('rsRow');if(!row)return;var ds=row.querySelectorAll('.rs');ds.forEach(function(d){var id=d.getAttribute('data-id'),t=d.getAttribute('data-t');d.style.background='#07090d url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg) center/cover';var a=document.createElement('a');a.href='https://www.youtube.com/shorts/'+id;a.target='_blank';a.rel='noopener';a.innerHTML='<span>'+t+' &#8599;</span>';a.title='Watch on YouTube';d.appendChild(a)});var done=false;function go(){if(done)return;done=true;ds.forEach(function(d){var id=d.getAttribute('data-id');var f=document.createElement('iframe');f.title=d.getAttribute('data-t');f.allow='autoplay; encrypted-media; picture-in-picture';f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&modestbranding=1';d.insertBefore(f,d.firstChild)})}function arm(){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();go()}},{rootMargin:'150px'});io.observe(row)}else go()}if(document.readyState==='complete')setTimeout(arm,800);else addEventListener('load',function(){setTimeout(arm,800)})})();</script>
   </div>
   <script src="/rally.js" defer></script>
 </div></section>

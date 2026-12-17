@@ -672,3 +672,6 @@ window.KS = {
     if (e.target && e.target.id === 'brief') send('brand-brief-submitted', 'Brand brief submitted');
   }, true);
 })();
+
+/* lightweight YouTube player: swap thumbnail for the real player on click */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.yt[data-id]');if(!a)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label')||'YouTube video';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;a.replaceWith(f);try{gtag('event','video_play',{video_id:a.dataset.id})}catch(_){}} );
